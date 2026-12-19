@@ -11,7 +11,6 @@ class PersonalRetriever:
 
     def load_knowledge(self):
         text = self.data_path.read_text(encoding="utf-8")
-
         records = []
 
         for block in text.split("\n\n"):
@@ -33,14 +32,41 @@ class PersonalRetriever:
 
         return records
 
-    
     def normalize(self, text):
+        text = text.lower().strip()
+
+        contractions = {
+            "what's": "what is",
+            "whats": "what is",
+            "who's": "who is",
+            "whos": "who is",
+            "where's": "where is",
+            "wheres": "where is",
+            "i'm": "i am",
+            "you're": "you are",
+            "don't": "do not",
+            "dont": "do not"
+        }
+
+        for old, new in contractions.items():
+            text = text.replace(old, new)
+
+        # Equivalent question patterns
+        text = re.sub(r"\bwho am i\b", "my name", text)
+        text = re.sub(r"\bwhat am i called\b", "my name", text)
+        text = re.sub(
+            r"\bwhat do people call me\b", "my name", text
+        )
+
+        text = re.sub(r"[^a-z0-9\s]", "", text)
+
         stopwords = {
             "what", "is", "my", "the", "a", "an",
             "am", "i", "me", "do", "does", "did",
             "was", "were", "are", "you", "your",
             "how", "when", "where", "which", "who",
-            "and", "of", "to", "in", "at", "for"
+            "and", "of", "to", "in", "at", "for",
+            "not"
         }
 
         synonyms = {
@@ -50,12 +76,24 @@ class PersonalRetriever:
             "job": "career",
             "occupation": "career",
             "hobby": "interest",
-            "hobbies": "interest"
+            "hobbies": "interest",
+            
+              # Name variations
+            "tell": "name",
+            "called": "name",
+            "named": "name" 
+        }
+        # Remove conversational filler words
+        filler_words = {
+            "can", "could", "please", "tell",
+            "me", "about", "give", "say",
+            "know", "want", "would"
         }
 
-        text = text.lower()
-        text = re.sub(r"[^a-z0-9\s]", "", text)
-
+        text = " ".join(
+           word for word in text.split()
+           if word not in filler_words
+        )
         words = text.split()
 
         normalized_words = {
@@ -66,11 +104,8 @@ class PersonalRetriever:
 
         return normalized_words
 
-    
-    
     def retrieve(self, user_question):
         user_words = self.normalize(user_question)
-
         scored_matches = []
 
         for record in self.knowledge:
@@ -94,20 +129,22 @@ class PersonalRetriever:
             reverse=True
         )
 
+        unknown = (
+            "I don't have that information in my personal knowledge base."
+        )
+
         if not scored_matches:
-            return "I don't have that information in my personal knowledge base."
+            return unknown
 
         best_score, best_match = scored_matches[0]
 
-        # Require sufficient similarity
         if best_score < 0.35:
-            return "I don't have that information in my personal knowledge base."
+            return unknown
 
-        # Reject ambiguous matches
         if len(scored_matches) > 1:
             second_score = scored_matches[1][0]
 
             if best_score - second_score < 0.10:
-                return "I don't have that information in my personal knowledge base."
+                return unknown
 
         return best_match["answer"]
