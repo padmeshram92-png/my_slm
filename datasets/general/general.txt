@@ -1,0 +1,18 @@
+
+Artificial intelligence is a branch of computer science.
+It focuses on creating systems that can perform tasks
+that normally require human intelligence.
+
+Machine learning is a subset of artificial intelligence.
+It allows computers to learn patterns from data.
+
+Deep learning is a subset of machine learning.
+It uses neural networks with multiple layers.
+
+Python is a popular programming language.
+It is widely used in artificial intelligence,
+data science, automation and software development.
+
+A neural network consists of interconnected
+computational units called neurons.
+These neurons process information through layers.

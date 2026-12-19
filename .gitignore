@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Personal information
+datasets/personal/personal.txt
+
+# Model checkpoints
+checkpoints/*.pth
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+
+/datasets/processed/qa_train.txt
+/datasets/processed/qa_validation.txt
+
+/tests/evaluate_personal_retriever.py

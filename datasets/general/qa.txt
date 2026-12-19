@@ -1,0 +1,30 @@
+
+questionsuestion What is artificial intelligence?
+answer Artificial intelligence is a field of computer science that builds systems capable of performing tasks that normally require human intelligence.
+
+question What is machine learning?
+answer Machine learning is a branch of artificial intelligence that allows computers to learn patterns from data.
+
+question What is deep learning?
+answer Deep learning is a part of machine learning that uses neural networks with multiple layers to learn complex patterns.
+
+question What is Python?
+answer Python is a programming language used for web development, automation, data science, and artificial intelligence.
+
+question What is a dataset?
+answer A dataset is a collection of related data used for analysis and machine learning.
+
+question What is a neural network?
+answer A neural network is a computing model inspired by the human brain. It contains connected units called neurons.
+
+question What is a transformer?
+answer A transformer is a neural network architecture that uses attention mechanisms to process sequences of data.
+
+question What is a token?
+answer A token is a unit of text processed by a language model. It can represent a character, part of a word, or a word.
+
+question What is next token prediction?
+answer Next token prediction is the process of predicting the most likely next token based on the tokens that came before it.
+
+question What is an optimizer?
+answer An optimizer updates a model's parameters during training to reduce the prediction error.

@@ -1,0 +1,32 @@
+
+Python is a high-level programming language used for software development, automation, data analysis, and artificial intelligence.
+
+A variable is a named storage location that holds a value. Variables allow programmers to store and reuse information in a program.
+
+A function is a reusable block of code that performs a specific task. Functions help organize programs and reduce repeated code.
+
+Machine learning is a branch of artificial intelligence that enables computers to learn patterns from data and make predictions.
+
+Supervised learning uses labeled training data. Each training example contains an input and its corresponding expected output.
+
+Unsupervised learning discovers patterns in data without using predefined output labels.
+
+Deep learning uses artificial neural networks with multiple layers to learn complex patterns from large datasets.
+
+A neural network contains interconnected artificial neurons. Each neuron receives numerical inputs, applies weights, and produces an output.
+
+A transformer is a neural network architecture that uses attention mechanisms to process relationships between tokens in a sequence.
+
+Self-attention allows a model to determine which tokens are important when processing another token.
+
+Natural language processing is a field of artificial intelligence focused on understanding and generating human language.
+
+A dataset is a collection of information used to train, validate, or evaluate a machine learning model.
+
+Training data helps a model learn patterns. Validation data helps measure how well the model performs on unseen examples.
+
+Python libraries such as NumPy and pandas provide tools for numerical computing and data manipulation.
+
+PyTorch is a machine learning framework used to build, train, and evaluate neural networks.
+
+A GPU can accelerate deep learning computations by performing many mathematical operations in parallel.
